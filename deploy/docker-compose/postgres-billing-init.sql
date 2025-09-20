@@ -1,0 +1,3 @@
+CREATE DATABASE billingdb;
+CREATE USER billinguser WITH ENCRYPTED PASSWORD 'billingpass';
+GRANT ALL PRIVILEGES ON DATABASE billingdb TO billinguser;

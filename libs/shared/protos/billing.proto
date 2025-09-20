@@ -1,0 +1,17 @@
+syntax = "proto3";
+package contracts;
+
+message BillingCharged {
+  string order_id = 1;
+  string customer_id = 2;
+  double amount = 3;
+  string charged_at = 4;
+}
+
+message BillingCompensated {
+  string order_id = 1;
+  string customer_id = 2;
+  double amount = 3;
+  string reason = 4;
+  string compensated_at = 5;
+}

@@ -1,0 +1,37 @@
+# .NET build artifacts
+**/bin/
+**/obj/
+
+# User-specific files
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# VS Code
+.vscode/
+
+# Node.js
+ui/admin/node_modules/
+ui/admin/dist/
+
+# Logs
+*.log
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# Test output
+TestResults/
+
+# Docker
+**/.env
+**/*.pid
+
+# SonarCloud
+.sonar/
+
+# Ignore screenshots if not present
+!docs/grafana-screenshot.png
+!docs/jaeger-screenshot.png

@@ -1,0 +1,32 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: inventorydb
+      POSTGRES_USER: inventoryuser
+      POSTGRES_PASSWORD: inventorypass
+    ports:
+      - "5433:5432"
+    volumes:
+      - ./postgres-inventory-init.sql:/docker-entrypoint-initdb.d/init.sql
+    networks:
+      - kafka-net
+  inventory:
+    build:
+      context: ../../services/inventory/InventoryService
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ConnectionStrings__DefaultConnection: Host=postgres;Port=5432;Database=inventorydb;Username=inventoryuser;Password=inventorypass
+    ports:
+      - "8081:8080"
+    depends_on:
+      - kafka
+      - schema-registry
+      - postgres
+    networks:
+      - kafka-net
+networks:
+  kafka-net:
+    external: true

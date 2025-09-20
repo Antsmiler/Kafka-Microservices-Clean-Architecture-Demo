@@ -1,0 +1,3 @@
+CREATE DATABASE ordersdb;
+CREATE USER ordersuser WITH ENCRYPTED PASSWORD 'orderspass';
+GRANT ALL PRIVILEGES ON DATABASE ordersdb TO ordersuser;

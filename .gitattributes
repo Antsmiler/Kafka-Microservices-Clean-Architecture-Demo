@@ -1,0 +1,4 @@
+# Ensure text files use LF
+* text=auto
+*.cs diff=csharp
+*.proto linguist-language=Protocol Buffer

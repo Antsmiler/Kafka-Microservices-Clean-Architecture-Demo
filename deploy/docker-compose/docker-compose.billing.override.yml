@@ -1,0 +1,32 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: billingdb
+      POSTGRES_USER: billinguser
+      POSTGRES_PASSWORD: billingpass
+    ports:
+      - "5434:5432"
+    volumes:
+      - ./postgres-billing-init.sql:/docker-entrypoint-initdb.d/init.sql
+    networks:
+      - kafka-net
+  billing:
+    build:
+      context: ../../services/billing/BillingService
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ConnectionStrings__DefaultConnection: Host=postgres;Port=5432;Database=billingdb;Username=billinguser;Password=billingpass
+    ports:
+      - "8082:8080"
+    depends_on:
+      - kafka
+      - schema-registry
+      - postgres
+    networks:
+      - kafka-net
+networks:
+  kafka-net:
+    external: true

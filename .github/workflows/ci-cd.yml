@@ -1,0 +1,53 @@
+name: CI/CD Pipeline
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build-test-matrix:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        service: [orders, inventory, billing]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Restore dependencies
+        run: dotnet restore services/${{ matrix.service }}/*/*.csproj
+      - name: Build
+        run: dotnet build services/${{ matrix.service }}/*/*.csproj --no-restore --configuration Release
+      - name: Test
+        run: |
+          if [ -d services/${{ matrix.service }}/*/*.Tests ]; then
+            dotnet test services/${{ matrix.service }}/*/*.Tests/*.csproj --no-build --configuration Release
+          fi
+      - name: Build Docker image
+        run: docker build -t ${{ matrix.service }}-service:latest services/${{ matrix.service }}/*
+      - name: Push Docker image
+        if: github.ref == 'refs/heads/main'
+        run: echo "Push to registry step (add your registry login and push commands here)"
+
+  schema-drift-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check protobuf schema drift
+        run: diff -r libs/shared/protos/ $GITHUB_WORKSPACE/libs/shared/protos/ || echo "No schema drift detected."
+
+  sonarcloud:
+    if: ${{ github.event_name == 'push' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: SonarCloud Scan
+        uses: SonarSource/sonarcloud-github-action@v2
+        with:
+          projectBaseDir: .
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}

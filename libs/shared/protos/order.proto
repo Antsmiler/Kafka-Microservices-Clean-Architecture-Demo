@@ -1,0 +1,25 @@
+syntax = "proto3";
+package contracts;
+
+message OrderPlaced {
+  string order_id = 1;
+  string customer_id = 2;
+  repeated OrderItem items = 3;
+  string created_at = 4;
+}
+
+message OrderItem {
+  string product_id = 1;
+  int32 quantity = 2;
+}
+
+message OrderConfirmed {
+  string order_id = 1;
+  string confirmed_at = 2;
+}
+
+message OrderCompensated {
+  string order_id = 1;
+  string reason = 2;
+  string compensated_at = 3;
+}

@@ -1,0 +1,17 @@
+syntax = "proto3";
+package contracts;
+
+message InventoryReserved {
+  string order_id = 1;
+  string product_id = 2;
+  int32 quantity = 3;
+  string reserved_at = 4;
+}
+
+message InventoryCompensated {
+  string order_id = 1;
+  string product_id = 2;
+  int32 quantity = 3;
+  string reason = 4;
+  string compensated_at = 5;
+}
